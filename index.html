@@ -1023,7 +1023,7 @@
       </nav>
 
       <div class="header-actions">
-        <span class="admin-status-badge" id="headerAdminBadge">● অ্যাডমিন</span> style="display:none;"\>
+        <span class="admin-status-badge" id="headerAdminBadge">● অ্যাডমিন</style="display:none;"\>
         <button class="btn btn-outline" id="openMessagesBtn" type="button">
           🔔 নোটিফিকেশন <span class="badge-pill" id="msgCountBadge">0</span>
         </button>
@@ -1032,6 +1032,7 @@
         <button class="btn btn-primary" id="openCartBtn" type="button">
           🛒 কার্ট <span class="badge-pill" id="cartCountBadge">0</span>
         </button>
+          <button class="btn btn-outline" type="button" onclick="navigator.clipboard.writeText(window.location.href); alert('লিংক কপি হয়েছে');">শেয়ার লিংক</button>
       </div>
     </div>
   </header>
