@@ -1,0 +1,2329 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>আল্পনা মোটরস | Alpona Motors</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --ink: #111827;
+      --muted: #6b7280;
+      --primary: #b91c1c;
+      --primary-dark: #991b1b;
+      --accent: #0f766e;
+      --border: #e5e7eb;
+      --soft: #fef2f2;
+      --success: #15803d;
+      --shadow: 0 8px 24px rgba(17, 24, 39, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Hind Siliguri', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    .top-delivery-banner {
+      background: #111827;
+      color: #ffffff;
+      text-align: center;
+      padding: 8px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+    }
+
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    }
+
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .brand-logo {
+      width: 52px;
+      height: 52px;
+      object-fit: contain;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      padding: 3px;
+    }
+
+    .brand-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.2s ease;
+      text-decoration: none;
+    }
+
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline {
+      background: #fff;
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { background: #f9fafb; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-danger { background: #dc2626; color: #fff; }
+    .btn-sm { padding: 6px 10px; font-size: 12px; }
+
+    .hero {
+      background: linear-gradient(135deg, #7f1d1d 0%, #b91c1c 55%, #1f2937 100%);
+      color: #fff;
+      padding: 32px 0;
+      margin-bottom: 22px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .hero h1 { font-size: 30px; line-height: 1.25; margin-bottom: 10px; }
+    .hero p { opacity: 0.94; font-size: 15px; margin-bottom: 16px; }
+
+    .hero-badge-box {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 14px;
+      padding: 18px;
+      backdrop-filter: blur(6px);
+    }
+
+    .section-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .section-head h2 {
+      font-size: 19px;
+      color: var(--primary);
+    }
+
+    .new-list-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .new-list-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: #fafafa;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .filter-bar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .search-input, .select-input, .text-input, .textarea-input {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 14px;
+      background: #fff;
+      color: var(--ink);
+    }
+
+    .search-box { flex: 1; min-width: 220px; }
+    .cat-pills { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .pill {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .cat-share-bar {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      font-size: 13px;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 18px;
+      margin-bottom: 32px;
+    }
+
+    .product-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .product-card:hover { transform: translateY(-3px); }
+    .product-card.highlighted {
+      border: 2px solid var(--accent);
+      box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.16);
+    }
+
+    .product-img-wrap {
+      height: 195px;
+      background: #f9fafb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .product-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .product-body { padding: 14px; flex: 1; display: flex; flex-direction: column; }
+    .product-cat {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .product-title { font-size: 17px; font-weight: 700; margin-bottom: 6px; }
+    .product-desc { font-size: 13px; color: var(--muted); margin-bottom: 10px; flex: 1; }
+    .product-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .price { font-size: 19px; font-weight: 700; color: var(--primary); }
+    .stock { font-size: 12px; font-weight: 600; color: var(--success); }
+    .stock.out { color: #dc2626; }
+
+    .card-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    /* Drawer & Modals */
+    .drawer-backdrop, .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.55);
+      display: none;
+      z-index: 60;
+    }
+    .drawer-backdrop.open, .modal-backdrop.open { display: flex; }
+    .drawer-backdrop.open { justify-content: flex-end; }
+    .modal-backdrop.open { align-items: center; justify-content: center; padding: 16px; }
+
+    .cart-drawer {
+      width: 100%;
+      max-width: 440px;
+      background: #fff;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      box-shadow: -8px 0 30px rgba(0, 0, 0, 0.15);
+    }
+
+    .drawer-head, .modal-head {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .drawer-body, .modal-body {
+      padding: 16px 18px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 560px;
+      max-height: 90vh;
+      background: #fff;
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+
+    .cart-item {
+      display: flex;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      align-items: center;
+    }
+    .cart-item img {
+      width: 54px;
+      height: 54px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .qty-box { display: flex; align-items: center; gap: 6px; }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin: 6px 0;
+      font-size: 14px;
+    }
+    .summary-total {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--primary);
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
+      margin-top: 8px;
+    }
+
+    .form-group { margin-bottom: 12px; }
+    .form-label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+
+
+
+    .pin-input-wrap {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
+    .pin-input-wrap .text-input {
+      flex: 1;
+    }
+
+
+    /* URL-Driven Admin Login Panel */
+    #urlAdminLoginPanel {
+      display: none;
+      margin: 22px auto 30px;
+      max-width: 580px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-left: 5px solid var(--accent);
+      border-radius: 16px;
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+    }
+    #urlAdminLoginPanel.active { display: block; }
+    .url-panel-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .url-badge {
+      background: #f0fdfa;
+      color: var(--accent);
+      border: 1px solid #99f6e4;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .url-route-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      font-size: 13px;
+    }
+
+    /* Dedicated Admin Login Panel */
+    #adminLoginPanel {
+      display: none;
+      margin: 24px auto 32px;
+      max-width: 520px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    #adminLoginPanel.active { display: block; }
+    .admin-login-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .admin-login-badge {
+      background: var(--soft);
+      color: var(--primary);
+      border: 1px solid #fecaca;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    /* Admin Panel */
+    #adminSection {
+      display: none;
+      margin: 26px 0 40px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    #adminSection.active { display: block; }
+
+    .admin-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+    }
+    .admin-tab-panel { display: none; }
+    .admin-tab-panel.active { display: block; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: middle;
+    }
+    th { background: #f9fafb; font-weight: 700; }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(95px, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .gallery-thumb {
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      padding: 4px;
+      cursor: pointer;
+      background: #fff;
+      text-align: center;
+    }
+    .gallery-thumb.selected { border-color: var(--primary); background: var(--soft); }
+    .gallery-thumb img { width: 100%; height: 64px; object-fit: cover; border-radius: 6px; }
+
+    /* Footer & Contact/Delivery Bottom Section */
+    .info-bottom-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+    .info-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .info-card h3 { font-size: 17px; color: var(--primary); margin-bottom: 10px; }
+
+    footer {
+      background: #111827;
+      color: #e5e7eb;
+      padding: 24px 0;
+      margin-top: 24px;
+      font-size: 13px;
+    }
+    .footer-links {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 10px;
+    }
+    .footer-links a {
+      color: #fca5a5;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .footer-links a:hover { text-decoration: underline; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #111827;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 100;
+      opacity: 0;
+      transition: 0.25s ease;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+    .hidden-visitor { display: none !important; }
+
+    @media (max-width: 768px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 24px; }
+    }
+
+    @media print {
+      header, .top-delivery-banner, .hero, .section-box, .filter-bar, .products-grid, #adminSection, .info-bottom-grid, footer, .no-print {
+        display: none !important;
+      }
+      .modal-backdrop {
+        position: static !important;
+        background: #fff !important;
+        display: block !important;
+        padding: 0 !important;
+      }
+      .modal-card { max-width: 100% !important; box-shadow: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-delivery-banner" id="topDeliveryNotice">
+    শুধুমাত্র সারা বাংলাদেশে হোম ডেলিভারি সার্ভিস দেওয়া হয়
+  </div>
+
+  <header>
+    <div class="container nav-wrap">
+      <a href="#store" class="brand-box" onclick="switchToVisitorMode(event)">
+        <img id="headerLogo" class="brand-logo" src="" alt="আল্পনা মোটরস লোগো" />
+        <div>
+          <div class="brand-title" id="brandNameDisplay">আল্পনা মোটরস</div>
+          <div class="brand-sub" id="brandTaglineDisplay">জেনুইন মোটর পার্টস ও ইঞ্জিন অয়েল</div>
+        </div>
+      </a>
+
+      <div class="nav-actions">
+        <button class="btn btn-outline" onclick="openShareModal('store', 'আল্পনা মোটরস স্টোর লিংক', getStoreShareUrl())">শেয়ার লিংক</button>
+        <button class="btn btn-outline" onclick="openModal('messageModal')">মেসেজ সেন্টার</button>
+        <button class="btn btn-outline" onclick="openModal('receiptLookupModal')">রিসিট দেখুন</button>
+        <button class="btn btn-primary" onclick="openCart()">
+          কার্ট (<span id="cartCount">0</span>)
+        </button>
+        <button id="adminNavBtn" class="btn btn-accent hidden-visitor" onclick="openAdminPanel()">অ্যাডমিন প্যানেল</button>
+        <a id="visitorModeLink" href="#store" class="btn btn-outline hidden-visitor" onclick="switchToVisitorMode(event)">ভিজিটর লিংক</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" id="store">
+    <div class="container hero-grid">
+      <div>
+        <h1 id="heroTitleDisplay">আল্পনা মোটরস — নির্ভরযোগ্য মোটর পার্টস ও ইঞ্জিন অয়েল</h1>
+        <p id="heroDescDisplay">
+          মোটরসাইকেল ও যানবাহনের অরিজিনাল পার্টস, মবিল ইঞ্জিন অয়েল, চেইন-স্প্রকেট, ব্রেক প্যাড ও প্রয়োজনীয় যন্ত্রাংশ সহজে অর্ডার করুন। শুধুমাত্র সারা বাংলাদেশে হোম ডেলিভারি সার্ভিস দেওয়া হয়।
+        </p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a href="#catalogSection" class="btn btn-primary">পণ্য দেখুন</a>
+          <button class="btn btn-outline" onclick="openShareModal('store', 'আল্পনা মোটরস স্টোর লিংক', getStoreShareUrl())">লিংক শেয়ার করুন</button>
+          <button class="btn btn-outline" onclick="openCart()">অর্ডার কার্ট খুলুন</button>
+        </div>
+      </div>
+      <div class="hero-badge-box">
+        <div style="font-size:15px; font-weight:700; margin-bottom:6px;">ডেলিভারি ও পেমেন্ট সুবিধা</div>
+        <div style="font-size:13px; margin-bottom:6px;">• শুধুমাত্র সারা বাংলাদেশে হোম ডেলিভারি সার্ভিস দেওয়া হয়</div>
+        <div style="font-size:13px; margin-bottom:6px;">• ক্যাশ অন ডেলিভারি (COD) ও বিকাশ / নগদ / রকেট</div>
+        <div style="font-size:13px;">• ক্যাটাগরি-ভিত্তিক ও প্রোডাক্ট-ভিত্তিক কাস্টম শেয়ার লিংক সুবিধা</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- URL ADMIN LOGIN PANEL -->
+  <section id="urlAdminLoginPanel" class="container">
+    <div class="url-panel-top">
+      <div>
+        <h2 style="font-size:20px; color:var(--ink); margin-bottom:2px;">আল্পনা মোটরস — URL অ্যাডমিন লগইন প্যানেল</h2>
+        <div style="font-size:13px; color:var(--muted);">URL রুট থেকে অ্যাডমিন প্যানেলে প্রবেশ করতে URL ও অ্যাডমিন পিন যাচাই করুন</div>
+      </div>
+      <span class="url-badge">URL Admin Route</span>
+    </div>
+
+    <div class="url-route-box">
+      <div style="margin-bottom:6px;"><strong>বর্তমান অ্যাডমিন URL:</strong> <code id="currentAdminUrlDisplay"></code></div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+        <button type="button" class="btn btn-outline btn-sm" onclick="copyCurrentAdminUrl()">URL কপি করুন</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="setAdminUrlHash('#admin')">#admin সেট করুন</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="setAdminUrlHash('#admin-login')">#admin-login সেট করুন</button>
+      </div>
+    </div>
+
+    <form id="urlAdminLoginForm" onsubmit="verifyUrlAdminLogin(event)">
+      <div class="form-group">
+        <label class="form-label" for="urlAdminTargetInput">অ্যাডমিন URL / পাথ / হ্যাশ</label>
+        <input type="text" id="urlAdminTargetInput" class="text-input" placeholder="যেমন: #admin বা #admin-login বা পূর্ণ URL" oninput="syncUrlFromPanelInput()" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="urlAdminPinInput">অ্যাডমিন পিন / পাসওয়ার্ড</label>
+        <div class="pin-input-wrap">
+          <input type="password" id="urlAdminPinInput" class="text-input" required placeholder="অ্যাডমিন পিন লিখুন (ডিফল্ট: 1234)" autocomplete="current-password" />
+          <button type="button" id="toggleUrlAdminPinBtn" class="btn btn-outline" onclick="toggleAdminPinVisibility('urlAdminPinInput', 'toggleUrlAdminPinBtn')" aria-label="পিন দেখান বা লুকান">দেখান</button>
+        </div>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+        <button type="submit" class="btn btn-accent">URL দিয়ে লগইন করুন</button>
+        <button type="button" class="btn btn-outline" onclick="closeUrlAdminLoginPanel()">বন্ধ করুন</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- DEDICATED ADMIN LOGIN PANEL -->
+  <section id="adminLoginPanel" class="container">
+    <div class="admin-login-header">
+      <div>
+        <h2 style="font-size:21px; color:var(--primary); margin-bottom:2px;">আল্পনা মোটরস — অ্যাডমিন লগইন প্যানেল</h2>
+        <div style="font-size:13px; color:var(--muted);">পণ্য, ক্যাটাগরি, অর্ডার ও স্টোর সেটিংস পরিচালনা করতে অ্যাডমিন পিন দিন</div>
+      </div>
+      <span class="admin-login-badge">অ্যাডমিন অ্যাক্সেস</span>
+    </div>
+
+    <form id="adminPanelLoginForm" onsubmit="verifyAdminLogin(event)">
+      <div class="form-group">
+        <label class="form-label" for="adminPanelPinInput">অ্যাডমিন পিন / পাসওয়ার্ড</label>
+        <div class="pin-input-wrap">
+          <input type="password" id="adminPanelPinInput" class="text-input" required placeholder="অ্যাডমিন পিন লিখুন (ডিফল্ট: 1234)" autocomplete="current-password" />
+          <button type="button" id="toggleAdminPinBtn" class="btn btn-outline" onclick="toggleAdminPinVisibility('adminPanelPinInput', 'toggleAdminPinBtn')" aria-label="পিন দেখান বা লুকান">দেখান</button>
+        </div>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+        <button type="submit" class="btn btn-primary">লগইন ও প্যানেল খুলুন</button>
+        <button type="button" class="btn btn-outline" onclick="closeAdminLoginPanel()">ভিজিটর ভিউতে ফিরুন</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- ADMIN PANEL SECTION -->
+  <section id="adminSection" class="container">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+      <div>
+        <h2 style="font-size:22px; color:var(--primary);">আল্পনা মোটরস — অ্যাডমিন প্যানেল</h2>
+        <div style="font-size:13px; color:var(--muted);">
+          ভিজিটর লিংক: <a href="#store" onclick="switchToVisitorMode(event)" style="color:var(--accent); font-weight:700;">#store (সাধারণ ভিজিটর ভিউ)</a> |
+          অ্যাডমিন লিংক: <code id="adminDirectLinkText">#admin</code>
+        </div>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-outline btn-sm" onclick="openShareModal('admin', 'অ্যাডমিন প্যানেল লিংক', getAdminShareUrl())">অ্যাডমিন লিংক শেয়ার</button>
+        <a href="#store" class="btn btn-outline btn-sm" onclick="switchToVisitorMode(event)">ভিজিটর লিংকে যান</a>
+        <button class="btn btn-danger btn-sm" onclick="logoutAdmin()">লগআউট</button>
+      </div>
+    </div>
+
+    <div class="admin-tabs">
+      <button class="pill active" data-tab="tabProducts" onclick="switchAdminTab('tabProducts', this)">পণ্য, ক্যাটাগরি ও কাস্টম লিংক</button>
+      <button class="pill" data-tab="tabOrders" onclick="switchAdminTab('tabOrders', this)">অর্ডারসমূহ (<span id="adminOrderCount">0</span>)</button>
+      <button class="pill" data-tab="tabMessages" onclick="switchAdminTab('tabMessages', this)">মেসেজ সেন্টার (<span id="adminMsgCount">0</span>)</button>
+      <button class="pill" data-tab="tabBranding" onclick="switchAdminTab('tabBranding', this)">লোগো, গ্যালারি ও স্টোর সেটিংস</button>
+    </div>
+
+    <!-- Tab 1: Products & Categories -->
+    <div id="tabProducts" class="admin-tab-panel active">
+      <div class="grid-2" style="margin-bottom:20px;">
+        <div class="info-card">
+          <h3>নতুন পণ্য যোগ / এডিট ও কাস্টম লিংক</h3>
+          <form id="productForm" onsubmit="saveProduct(event)">
+            <input type="hidden" id="prodId" />
+            <div class="form-group">
+              <label class="form-label">পণ্যের নাম</label>
+              <input type="text" id="prodName" class="text-input" required placeholder="যেমন: Mobil 1 10W-40 Engine Oil" />
+            </div>
+            <div class="grid-2">
+              <div class="form-group">
+                <label class="form-label">ক্যাটাগরি</label>
+                <input type="text" id="prodCat" class="text-input" list="categorySuggestions" required placeholder="ইঞ্জিন অয়েল / মোটর পার্টস" />
+                <datalist id="categorySuggestions">
+                  <option value="ইঞ্জিন অয়েল"></option>
+                  <option value="মোটর পার্টস"></option>
+                  <option value="ব্রেক ও সাসপেনশন"></option>
+                  <option value="চেইন ও স্প্রকেট"></option>
+                </datalist>
+              </div>
+              <div class="form-group">
+                <label class="form-label">মূল্য (৳)</label>
+                <input type="number" id="prodPrice" class="text-input" min="1" required />
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="form-group">
+                <label class="form-label">স্টক পরিমাণ</label>
+                <input type="number" id="prodStock" class="text-input" min="0" value="15" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label">কাস্টম প্রোডাক্ট লিংক (Slug / URL)</label>
+                <input type="text" id="prodCustomLink" class="text-input" placeholder="যেমন: mobil-1-10w40 অথবা https://..." />
+              </div>
+            </div>
+            <div class="form-group">
+              <label style="display:flex; align-items:center; gap:8px; font-size:13px; font-weight:600; cursor:pointer;">
+                <input type="checkbox" id="prodIsNew" checked />
+                নিউ প্রোডাক্ট লিস্টে যুক্ত করুন
+              </label>
+            </div>
+            <div class="form-group">
+              <label class="form-label">পণ্যের বিবরণ</label>
+              <textarea id="prodDesc" class="textarea-input" rows="2" placeholder="সংক্ষিপ্ত বিবরণ লিখুন"></textarea>
+            </div>
+            <div class="form-group">
+              <label class="form-label">ছবি আপলোড অথবা গ্যালারি থেকে নির্বাচন</label>
+              <input type="file" id="prodImageFile" accept="image/*" class="text-input" onchange="handleProductImageUpload(event)" />
+              <input type="text" id="prodImageUrl" class="text-input" style="margin-top:6px;" placeholder="ছবির URL বা Base64" />
+              <div class="gallery-grid" id="productGalleryPicker"></div>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button type="submit" class="btn btn-primary">পণ্য সংরক্ষণ</button>
+              <button type="button" class="btn btn-outline" onclick="resetProductForm()">রিসেট</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="info-card">
+          <h3>ক্যাটাগরি, কাস্টম শেয়ার লিংক ও ডিসকাউন্ট</h3>
+          <div class="form-group">
+            <label class="form-label">সরাসরি ডিসকাউন্ট (৳) — প্রোমো কোড ছাড়া</label>
+            <input type="number" id="adminDirectDiscount" class="text-input" min="0" onchange="updateDiscountFromAdmin()" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">ডিফল্ট হোম ডেলিভারি চার্জ (৳)</label>
+            <input type="number" id="adminDeliveryFee" class="text-input" min="0" onchange="updateDeliveryFeeFromAdmin()" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">নতুন ক্যাটাগরি ও কাস্টম লিংক Slug যোগ করুন</label>
+            <div class="grid-2" style="gap:8px; margin-bottom:8px;">
+              <input type="text" id="newCategoryInput" class="text-input" placeholder="ক্যাটাগরির নাম (যেমন: ইঞ্জিন অয়েল)" />
+              <input type="text" id="newCategorySlugInput" class="text-input" placeholder="কাস্টম লিংক slug (যেমন: engine-oil)" />
+            </div>
+            <button type="button" class="btn btn-accent btn-sm" onclick="addCategory()">ক্যাটাগরি যোগ করুন</button>
+          </div>
+          <div id="categoryListManager" style="display:flex; flex-direction:column; gap:8px; margin-top:12px;"></div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ছবি</th>
+              <th>নাম</th>
+              <th>ক্যাটাগরি</th>
+              <th>দাম</th>
+              <th>স্টক</th>
+              <th>কাস্টম লিংক</th>
+              <th>অ্যাকশন</th>
+            </tr>
+          </thead>
+          <tbody id="adminProductsTable"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Tab 2: Orders -->
+    <div id="tabOrders" class="admin-tab-panel">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>অর্ডার আইডি</th>
+              <th>ক্রেতা ও ফোন</th>
+              <th>ঠিকানা</th>
+              <th>পেমেন্ট</th>
+              <th>মোট (৳)</th>
+              <th>স্ট্যাটাস</th>
+              <th>অ্যাকশন</th>
+            </tr>
+          </thead>
+          <tbody id="adminOrdersTable"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Tab 3: Messages -->
+    <div id="tabMessages" class="admin-tab-panel">
+      <div id="adminMessagesList"></div>
+    </div>
+
+    <!-- Tab 4: Branding, Logo & Gallery -->
+    <div id="tabBranding" class="admin-tab-panel">
+      <div class="grid-2">
+        <div class="info-card">
+          <h3>লোগো আপলোড ও সাইজ</h3>
+          <div class="form-group">
+            <label class="form-label">লোগো ফাইল আপলোড করুন</label>
+            <input type="file" accept="image/*" class="text-input" onchange="handleLogoUpload(event)" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">লোগো সাইজ (px): <span id="logoSizeVal">52</span>px</label>
+            <input type="range" id="logoSizeSlider" min="36" max="96" value="52" style="width:100%;" oninput="updateLogoSize(this.value)" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">গ্যালারিতে নতুন ছবি যোগ করুন</label>
+            <input type="file" accept="image/*" class="text-input" onchange="addGalleryImage(event)" />
+          </div>
+        </div>
+
+        <div class="info-card">
+          <h3>স্টোর ও যোগাযোগ সেটিংস</h3>
+          <div class="form-group">
+            <label class="form-label">ব্র্যান্ডের নাম</label>
+            <input type="text" id="setBrandName" class="text-input" value="আল্পনা মোটরস" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">ডেলিভারি বার্তা</label>
+            <input type="text" id="setDeliveryNotice" class="text-input" value="শুধুমাত্র সারা বাংলাদেশে হোম ডেলিভারি সার্ভিস দেওয়া হয়" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">ঠিকানা</label>
+            <input type="text" id="setAddress" class="text-input" />
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label">WhatsApp নম্বর</label>
+              <input type="text" id="setWhatsapp" class="text-input" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">ইমেইল</label>
+              <input type="text" id="setEmail" class="text-input" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">অ্যাডমিন পিন / পাসওয়ার্ড</label>
+            <input type="text" id="setAdminPin" class="text-input" />
+          </div>
+          <button class="btn btn-primary" onclick="saveStoreSettings()">সেটিংস সেভ করুন</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATALOG SECTION -->
+  <main class="container" id="catalogSection">
+    <!-- NEW PRODUCT LIST -->
+    <section class="section-box" id="newProductListSection">
+      <div class="section-head">
+        <h2>নিউ প্রোডাক্ট লিস্ট</h2>
+        <button class="btn btn-outline btn-sm" onclick="openShareModal('new-list', 'নিউ প্রোডাক্ট লিস্ট লিংক', getNewListShareUrl())">নিউ লিস্ট শেয়ার</button>
+      </div>
+      <div class="new-list-grid" id="newProductListGrid"></div>
+    </section>
+
+    <div class="filter-bar">
+      <div class="search-box">
+        <input type="text" id="searchInput" class="search-input" placeholder="পণ্য বা ইঞ্জিন অয়েল খুঁজুন..." oninput="renderCatalog()" />
+      </div>
+      <div class="cat-pills" id="categoryPills"></div>
+
+      <!-- CATEGORY-WISE CUSTOM SHARE LINK BAR -->
+      <div class="cat-share-bar">
+        <div>
+          <strong>নির্বাচিত ক্যাটাগরি:</strong> <span id="activeCatLabel" style="color:var(--primary); font-weight:700;">সব</span>
+          <span style="color:var(--muted); margin-left:6px;" id="activeCatLinkPreview"></span>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-accent btn-sm" onclick="shareActiveCategory()">এই ক্যাটাগরির লিংক শেয়ার করুন</button>
+          <button class="btn btn-outline btn-sm" onclick="openAllCategoryLinksModal()">সব ক্যাটাগরির কাস্টম লিংক</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="products-grid" id="productsGrid"></div>
+
+    <!-- BOTTOM DELIVERY & CONTACT INFO -->
+    <div class="info-bottom-grid">
+      <div class="info-card">
+        <h3>হোম ডেলিভারি তথ্য</h3>
+        <p style="font-weight:700; color:var(--primary); margin-bottom:8px;" id="bottomDeliveryText">
+          শুধুমাত্র সারা বাংলাদেশে হোম ডেলিভারি সার্ভিস দেওয়া হয়
+        </p>
+        <p style="font-size:14px; color:var(--muted);">
+          সারা বাংলাদেশের যেকোনো জেলা ও উপজেলায় নিরাপদ হোম ডেলিভারির মাধ্যমে পার্টস ও ইঞ্জিন অয়েল পৌঁছে দেওয়া হয়।
+        </p>
+      </div>
+
+      <div class="info-card">
+        <h3>যোগাযোগ ও ঠিকানা</h3>
+        <p style="font-size:14px; margin-bottom:6px;"><strong>প্রতিষ্ঠান:</strong> <span id="infoBrandName">আল্পনা মোটরস</span></p>
+        <p style="font-size:14px; margin-bottom:6px;"><strong>ঠিকানা:</strong> <span id="infoAddress">যশোর সদর, যশোর, বাংলাদেশ</span></p>
+        <p style="font-size:14px; margin-bottom:6px;"><strong>ইমেইল:</strong> <span id="infoEmail">support@alopnamotors.com</span></p>
+        <p style="font-size:14px;"><strong>হেল্পলাইন / WhatsApp:</strong> <span id="infoWhatsapp">+8801711767638</span></p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div><strong>আল্পনা মোটরস</strong> — শুধুমাত্র সারা বাংলাদেশে হোম ডেলিভারি সার্ভিস দেওয়া হয়।</div>
+      <div class="footer-links">
+        <a href="#store" onclick="switchToVisitorMode(event)">ভিজিটর লিংক (#store)</a>
+        <span>|</span>
+        <a href="#admin" onclick="openAdminLoginModal(event)">অ্যাডমিন লিংক (#admin)</a>
+        <span>|</span>
+        <a href="#admin-login" onclick="openUrlAdminLoginPanel(event)">URL অ্যাডমিন লগইন প্যানেল</a>
+        <span>|</span>
+        <a href="#categories" onclick="openAllCategoryLinksModal(); return false;">ক্যাটাগরি শেয়ার লিংক</a>
+        <span>|</span>
+        <a href="#share" onclick="openShareModal('store', 'আল্পনা মোটরস লিংক', getStoreShareUrl()); return false;">স্টোর শেয়ার লিংক</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ALL CATEGORY SHARE LINKS MODAL -->
+  <div class="modal-backdrop" id="categoryLinksModal" onclick="closeModalOnBackdrop(event, 'categoryLinksModal')">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div class="modal-head">
+        <h3>ক্যাটাগরি-ভিত্তিক কাস্টম শেয়ার লিংক</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('categoryLinksModal')">✕</button>
+      </div>
+      <div class="modal-body" id="categoryLinksListBody"></div>
+    </div>
+  </div>
+
+  <!-- SHARE LINK MODAL -->
+  <div class="modal-backdrop" id="shareModal" onclick="closeModalOnBackdrop(event, 'shareModal')">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div class="modal-head">
+        <h3 id="shareModalTitle">লিংক শেয়ার করুন</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('shareModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label">শেয়ার করার লিংক</label>
+          <input type="text" id="shareLinkInput" class="text-input" readonly />
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" onclick="copyShareLink()">লিংক কপি করুন</button>
+          <button type="button" class="btn btn-accent" onclick="nativeShareLink()">ডিভাইসে শেয়ার</button>
+          <button type="button" class="btn btn-success" onclick="shareViaWhatsApp()">WhatsApp-এ শেয়ার</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CART DRAWER -->
+  <div class="drawer-backdrop" id="cartBackdrop" onclick="closeCartOnBackdrop(event)">
+    <div class="cart-drawer" onclick="event.stopPropagation()">
+      <div class="drawer-head">
+        <h3>আপনার অর্ডার কার্ট</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeCart()">✕</button>
+      </div>
+      <div class="drawer-body">
+        <div id="cartItemsContainer"></div>
+
+        <div style="margin-top:14px; padding-top:12px; border-top:1px solid var(--border);">
+          <div class="form-group">
+            <label class="form-label">সরাসরি ডিসকাউন্ট (৳)</label>
+            <input type="number" id="cartDiscountInput" class="text-input" min="0" value="0" oninput="renderCart()" />
+          </div>
+
+          <div class="summary-row">
+            <span>সাব-টোটাল</span>
+            <span id="cartSubtotal">৳0</span>
+          </div>
+          <div class="summary-row">
+            <span>ডিসকাউন্ট</span>
+            <span id="cartDiscountShow">-৳0</span>
+          </div>
+          <div class="summary-row">
+            <span>হোম ডেলিভারি চার্জ (সারা বাংলাদেশ)</span>
+            <span id="cartDeliveryShow">৳100</span>
+          </div>
+          <div class="summary-row summary-total">
+            <span>সর্বমোট</span>
+            <span id="cartGrandTotal">৳0</span>
+          </div>
+        </div>
+
+        <form id="checkoutForm" onsubmit="placeOrder(event)" style="margin-top:16px;">
+          <h4 style="margin-bottom:10px; font-size:15px;">ক্রেতার তথ্য ও পেমেন্ট</h4>
+          <div class="form-group">
+            <label class="form-label">আপনার নাম *</label>
+            <input type="text" id="custName" class="text-input" required placeholder="পূর্ণ নাম লিখুন" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">মোবাইল নম্বর *</label>
+            <input type="text" id="custPhone" class="text-input" required placeholder="01XXXXXXXXX" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">সম্পূর্ণ ঠিকানা (সারা বাংলাদেশ হোম ডেলিভারি) *</label>
+            <textarea id="custAddress" class="textarea-input" rows="2" required placeholder="জেলা, থানা/উপজেলা ও বিস্তারিত ঠিকানা"></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">পেমেন্ট মেথড</label>
+            <select id="paymentMethod" class="select-input">
+              <option value="Cash on Delivery">ক্যাশ অন ডেলিভারি (COD)</option>
+              <option value="bKash">বিকাশ (bKash)</option>
+              <option value="Nagad">নগদ (Nagad)</option>
+              <option value="Rocket">রকেট (Rocket)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">ট্রানজেকশন আইডি / নোট (ঐচ্ছিক)</label>
+            <input type="text" id="paymentNote" class="text-input" placeholder="মোবাইল ব্যাংকিং হলে TrxID বা বিশেষ নির্দেশনা" />
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="submit" class="btn btn-primary" style="flex:1;">অর্ডার কনফার্ম করুন</button>
+            <button type="button" class="btn btn-success" onclick="sendCartToWhatsApp()">WhatsApp অর্ডার</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN LOGIN MODAL -->
+  <div class="modal-backdrop" id="adminLoginModal" onclick="closeModalOnBackdrop(event, 'adminLoginModal')">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div class="modal-head">
+        <h3>অ্যাডমিন লগইন — আল্পনা মোটরস</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('adminLoginModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <form onsubmit="verifyAdminLogin(event)">
+          <div class="form-group">
+            <label class="form-label">অ্যাডমিন পিন / পাসওয়ার্ড</label>
+            <input type="password" id="adminPinInput" class="text-input" required placeholder="পিন লিখুন (ডিফল্ট: 1234)" />
+          </div>
+          <button type="submit" class="btn btn-primary">লগইন করুন</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- RECEIPT MODAL -->
+  <div class="modal-backdrop" id="receiptModal" onclick="closeModalOnBackdrop(event, 'receiptModal')">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div class="modal-head">
+        <h3>অর্ডার রিসিট — আল্পনা মোটরস</h3>
+        <button class="btn btn-outline btn-sm no-print" onclick="closeModal('receiptModal')">✕</button>
+      </div>
+      <div class="modal-body" id="receiptContent"></div>
+      <div class="drawer-head no-print" style="border-top:1px solid var(--border); border-bottom:none;">
+        <button class="btn btn-accent" onclick="window.print()">প্রিন্ট / সেভ PDF</button>
+        <button class="btn btn-outline" onclick="closeModal('receiptModal')">বন্ধ করুন</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RECEIPT LOOKUP MODAL -->
+  <div class="modal-backdrop" id="receiptLookupModal" onclick="closeModalOnBackdrop(event, 'receiptLookupModal')">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div class="modal-head">
+        <h3>অর্ডার রিসিট খুঁজুন</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('receiptLookupModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label">অর্ডার আইডি (যেমন: AM-1001)</label>
+          <input type="text" id="lookupOrderId" class="text-input" placeholder="অর্ডার আইডি লিখুন" />
+        </div>
+        <button class="btn btn-primary" onclick="lookupReceipt()">রিসিট দেখুন</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MESSAGE CENTER MODAL -->
+  <div class="modal-backdrop" id="messageModal" onclick="closeModalOnBackdrop(event, 'messageModal')">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div class="modal-head">
+        <h3>মেসেজ সেন্টার — আল্পনা মোটরস</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('messageModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <form onsubmit="submitCustomerMessage(event)">
+          <div class="form-group">
+            <label class="form-label">আপনার নাম</label>
+            <input type="text" id="msgSenderName" class="text-input" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">মোবাইল / যোগাযোগ</label>
+            <input type="text" id="msgSenderContact" class="text-input" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">আপনার বার্তা</label>
+            <textarea id="msgText" class="textarea-input" rows="3" required placeholder="পার্টস বা ইঞ্জিন অয়েল সম্পর্কে প্রশ্ন লিখুন..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">মেসেজ পাঠান</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = 'alpona_motors_store_v3';
+
+    const DEFAULT_GALLERY = [
+      "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=600&q=80",
+      "https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=600&q=80",
+      "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=600&q=80",
+      "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=600&q=80"
+    ];
+
+    const DEFAULT_STATE = {
+      settings: {
+        brandName: "আল্পনা মোটরস",
+        tagline: "জেনুইন মোটর পার্টস ও ইঞ্জিন অয়েল",
+        deliveryNotice: "শুধুমাত্র সারা বাংলাদেশে হোম ডেলিভারি সার্ভিস দেওয়া হয়",
+        address: "যশোর সদর, যশোর, বাংলাদেশ",
+        whatsapp: "+8801711767638",
+        email: "support@alopnamotors.com",
+        adminPin: "1234",
+        deliveryFee: 100,
+        defaultDiscount: 0,
+        logo: DEFAULT_GALLERY[0],
+        logoSize: 52
+      },
+      categories: ["সব", "ইঞ্জিন অয়েল", "মোটর পার্টস", "ব্রেক ও সাসপেনশন", "চেইন ও স্প্রকেট"],
+      categorySlugs: {
+        "সব": "all",
+        "ইঞ্জিন অয়েল": "engine-oil",
+        "মোটর পার্টস": "motor-parts",
+        "ব্রেক ও সাসপেনশন": "brake-suspension",
+        "চেইন ও স্প্রকেট": "chain-sprocket"
+      },
+      gallery: [...DEFAULT_GALLERY],
+      products: [
+        {
+          id: 1,
+          name: "Mobil 1 Racing 4T 10W-40 (1L)",
+          category: "ইঞ্জিন অয়েল",
+          price: 1150,
+          stock: 25,
+          isNew: true,
+          customLink: "mobil-1-racing-10w40",
+          desc: "হাই-পারফরম্যান্স সিন্থেটিক ইঞ্জিন অয়েল, স্মুথ গিয়ার ও ইঞ্জিন সুরক্ষায় কার্যকর।",
+          image: DEFAULT_GALLERY[1]
+        },
+        {
+          id: 2,
+          name: "Mobil Super Moto 20W-50 (1L)",
+          category: "ইঞ্জিন অয়েল",
+          price: 780,
+          stock: 30,
+          isNew: true,
+          customLink: "mobil-super-moto-20w50",
+          desc: "দৈনন্দিন রাইডিং ও লং ট্রিপের জন্য নির্ভরযোগ্য মোটরসাইকেল ইঞ্জিন অয়েল।",
+          image: DEFAULT_GALLERY[2]
+        },
+        {
+          id: 3,
+          name: "জেনুইন ফ্রন্ট ব্রেক প্যাড সেট",
+          category: "ব্রেক ও সাসপেনশন",
+          price: 450,
+          stock: 18,
+          isNew: false,
+          customLink: "genuine-front-brake-pad",
+          desc: "দ্রুত ও নিরাপদ ব্রেকিংয়ের জন্য উচ্চমানের ব্রেক প্যাড।",
+          image: DEFAULT_GALLERY[3]
+        },
+        {
+          id: 4,
+          name: "হেভি ডিউটি চেইন ও স্প্রকেট কিট",
+          category: "চেইন ও স্প্রকেট",
+          price: 1650,
+          stock: 12,
+          isNew: true,
+          customLink: "heavy-duty-chain-sprocket",
+          desc: "দীর্ঘস্থায়ী স্টিল চেইন ও স্প্রকেট সেট।",
+          image: DEFAULT_GALLERY[0]
+        }
+      ],
+      cart: [],
+      orders: [],
+      messages: []
+    };
+
+    let state = loadState();
+    let selectedCategory = "সব";
+    let isAdminAuthenticated = false;
+    let currentShareTitle = "আল্পনা মোটরস লিংক";
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(DEFAULT_STATE),
+          ...parsed,
+          categorySlugs: {
+            ...structuredClone(DEFAULT_STATE.categorySlugs),
+            ...(parsed.categorySlugs || {})
+          },
+          settings: {
+            ...structuredClone(DEFAULT_STATE.settings),
+            ...(parsed.settings || {}),
+            brandName: "আল্পনা মোটরস",
+            deliveryNotice: "শুধুমাত্র সারা বাংলাদেশে হোম ডেলিভারি সার্ভিস দেওয়া হয়"
+          }
+        };
+      } catch (e) {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2600);
+    }
+
+    function formatBDT(num) {
+      return "৳" + Number(num || 0).toLocaleString("en-US");
+    }
+
+    function slugifyLink(val, fallbackId) {
+      const trimmed = (val || "").trim();
+      if (!trimmed) return `item-${fallbackId}`;
+      if (/^https?:\/\//i.test(trimmed)) return trimmed;
+      return trimmed.toLowerCase().replace(/\s+/g, "-").replace(/[^a-z0-9-_ঀ-৿]/g, "") || `item-${fallbackId}`;
+    }
+
+    function getCategorySlug(catName) {
+      if (!catName || catName === "সব") return "all";
+      if (state.categorySlugs && state.categorySlugs[catName]) {
+        return state.categorySlugs[catName];
+      }
+      return slugifyLink(catName, "cat");
+    }
+
+    function getCategoryShareUrl(catName) {
+      const base = `${window.location.origin}${window.location.pathname}`;
+      const slug = getCategorySlug(catName);
+      if (slug === "all") return `${base}#store`;
+      return `${base}#category=${encodeURIComponent(slug)}`;
+    }
+
+    function getProductShareUrl(product) {
+      const base = `${window.location.origin}${window.location.pathname}`;
+      const custom = (product.customLink || "").trim();
+      if (/^https?:\/\//i.test(custom)) return custom;
+      const slug = slugifyLink(custom, product.id);
+      return `${base}#product=${encodeURIComponent(slug)}`;
+    }
+
+    function getStoreShareUrl() {
+      return `${window.location.origin}${window.location.pathname}#store`;
+    }
+
+    function getNewListShareUrl() {
+      return `${window.location.origin}${window.location.pathname}#new-products`;
+    }
+
+    function getAdminShareUrl() {
+      return `${window.location.origin}${window.location.pathname}#admin`;
+    }
+
+    function openShareModal(type, title, url) {
+      currentShareTitle = title;
+      document.getElementById("shareModalTitle").textContent = title;
+      document.getElementById("shareLinkInput").value = url;
+      openModal("shareModal");
+    }
+
+    function copyTextDirect(text) {
+      navigator.clipboard?.writeText(text).catch(() => {});
+      showToast("লিংক কপি করা হয়েছে!");
+    }
+
+    function copyShareLink() {
+      const input = document.getElementById("shareLinkInput");
+      input.select();
+      copyTextDirect(input.value);
+    }
+
+    function nativeShareLink() {
+      const url = document.getElementById("shareLinkInput").value;
+      if (navigator.share) {
+        navigator.share({ title: currentShareTitle, url }).catch(() => {});
+      } else {
+        copyShareLink();
+      }
+    }
+
+    function shareViaWhatsApp() {
+      const url = document.getElementById("shareLinkInput").value;
+      const msg = `${currentShareTitle}: ${url}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    function shareActiveCategory() {
+      const url = getCategoryShareUrl(selectedCategory);
+      openShareModal("category", `ক্যাটাগরি লিংক: ${selectedCategory}`, url);
+    }
+
+    function openAllCategoryLinksModal() {
+      const cats = state.categories.includes("সব") ? state.categories : ["সব", ...state.categories];
+      const body = document.getElementById("categoryLinksListBody");
+      body.innerHTML = cats.map(cat => {
+        const url = getCategoryShareUrl(cat);
+        const safeTitle = `ক্যাটাগরি লিংক: ${cat}`.replace(/'/g, "\'");
+        const safeUrl = url.replace(/'/g, "\'");
+        return `
+          <div class="info-card" style="margin-bottom:10px; padding:12px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+              <strong>${cat}</strong>
+              <div style="display:flex; gap:6px;">
+                <button class="btn btn-outline btn-sm" onclick="copyTextDirect('${safeUrl}')">কপি</button>
+                <button class="btn btn-primary btn-sm" onclick="closeModal('categoryLinksModal'); openShareModal('category', '${safeTitle}', '${safeUrl}')">শেয়ার</button>
+              </div>
+            </div>
+            <input type="text" class="text-input" value="${url}" readonly style="font-size:12px; padding:6px 8px;" />
+          </div>
+        `;
+      }).join("");
+      openModal("categoryLinksModal");
+    }
+
+    function applyBranding() {
+      const s = state.settings;
+      s.brandName = "আল্পনা মোটরস";
+      s.deliveryNotice = "শুধুমাত্র সারা বাংলাদেশে হোম ডেলিভারি সার্ভিস দেওয়া হয়";
+
+      document.title = `${s.brandName} | Alpona Motors`;
+      document.getElementById("brandNameDisplay").textContent = s.brandName;
+      document.getElementById("brandTaglineDisplay").textContent = s.tagline;
+      document.getElementById("topDeliveryNotice").textContent = s.deliveryNotice;
+      document.getElementById("bottomDeliveryText").textContent = s.deliveryNotice;
+      document.getElementById("infoBrandName").textContent = s.brandName;
+      document.getElementById("infoAddress").textContent = s.address;
+      document.getElementById("infoEmail").textContent = s.email;
+      document.getElementById("infoWhatsapp").textContent = s.whatsapp;
+
+      const logoEl = document.getElementById("headerLogo");
+      logoEl.src = s.logo || DEFAULT_GALLERY[0];
+      logoEl.style.width = (s.logoSize || 52) + "px";
+      logoEl.style.height = (s.logoSize || 52) + "px";
+
+      const adminBtn = document.getElementById("adminNavBtn");
+      const visitorLink = document.getElementById("visitorModeLink");
+      if (isAdminAuthenticated) {
+        adminBtn.classList.remove("hidden-visitor");
+        visitorLink.classList.remove("hidden-visitor");
+      } else {
+        adminBtn.classList.add("hidden-visitor");
+        visitorLink.classList.add("hidden-visitor");
+      }
+    }
+
+    function renderNewProductList() {
+      const grid = document.getElementById("newProductListGrid");
+      const newItems = state.products.filter(p => p.isNew);
+      if (!newItems.length) {
+        grid.innerHTML = `<p style="color:var(--muted); font-size:14px;">নতুন প্রোডাক্ট লিস্টে বর্তমানে কোনো আইটেম নেই।</p>`;
+        return;
+      }
+      grid.innerHTML = newItems.map(p => `
+        <div class="new-list-item">
+          <div>
+            <div style="font-size:11px; font-weight:700; color:var(--accent);">NEW • ${p.category}</div>
+            <div style="font-weight:700; font-size:14px; margin:2px 0;">${p.name}</div>
+            <div style="font-weight:700; color:var(--primary); font-size:15px;">${formatBDT(p.price)}</div>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="btn btn-primary btn-sm" onclick="addToCart(${p.id})">কার্টে নিন</button>
+            <button class="btn btn-outline btn-sm" onclick="focusProductById(${p.id})">দেখুন</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function focusProductById(prodId) {
+      selectedCategory = "সব";
+      document.getElementById("searchInput").value = "";
+      renderCategories();
+      renderCatalog();
+      setTimeout(() => {
+        const el = document.getElementById(`product-card-${prodId}`);
+        if (el) {
+          document.querySelectorAll(".product-card").forEach(c => c.classList.remove("highlighted"));
+          el.classList.add("highlighted");
+          el.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      }, 60);
+    }
+
+    function updateActiveCategoryPreview() {
+      const label = document.getElementById("activeCatLabel");
+      const preview = document.getElementById("activeCatLinkPreview");
+      if (label) label.textContent = selectedCategory;
+      if (preview) {
+        const slug = getCategorySlug(selectedCategory);
+        preview.textContent = slug === "all" ? "(#store)" : `(#category=${slug})`;
+      }
+    }
+
+    function renderCategories() {
+      const pillsWrap = document.getElementById("categoryPills");
+      const cats = state.categories.includes("সব") ? state.categories : ["সব", ...state.categories];
+      pillsWrap.innerHTML = cats.map(cat => `
+        <button class="pill ${selectedCategory === cat ? "active" : ""}" onclick="selectCategory('${cat.replace(/'/g, "\'")}', true)">${cat}</button>
+      `).join("");
+
+      updateActiveCategoryPreview();
+      renderAdminCategoryManager();
+    }
+
+    function renderAdminCategoryManager() {
+      const wrap = document.getElementById("categoryListManager");
+      if (!wrap) return;
+      const cats = state.categories.filter(c => c !== "সব");
+      wrap.innerHTML = cats.map(cat => {
+        const slug = getCategorySlug(cat);
+        const url = getCategoryShareUrl(cat);
+        const safeCat = cat.replace(/'/g, "\'");
+        const safeUrl = url.replace(/'/g, "\'");
+        return `
+          <div style="border:1px solid var(--border); border-radius:8px; padding:8px 10px; background:#f9fafb;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+              <div><strong>${cat}</strong> <span style="font-size:12px; color:var(--muted);">(#category=${slug})</span></div>
+              <div style="display:flex; gap:6px;">
+                <button type="button" class="btn btn-outline btn-sm" onclick="copyTextDirect('${safeUrl}')">কপি</button>
+                <button type="button" class="btn btn-accent btn-sm" onclick="openShareModal('category', 'ক্যাটাগরি: ${safeCat}', '${safeUrl}')">শেয়ার</button>
+              </div>
+            </div>
+            <div style="display:flex; gap:6px; align-items:center;">
+              <input type="text" class="text-input" style="padding:5px 8px; font-size:12px;" value="${slug}" onchange="updateCategorySlug('${safeCat}', this.value)" placeholder="কাস্টম slug" />
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function updateCategorySlug(catName, newSlugVal) {
+      const cleanSlug = slugifyLink(newSlugVal, "cat");
+      state.categorySlugs[catName] = cleanSlug;
+      saveState();
+      updateActiveCategoryPreview();
+      renderAdminCategoryManager();
+      showToast(`"${catName}" ক্যাটাগরির কাস্টম লিংক আপডেট হয়েছে`);
+    }
+
+    function selectCategory(cat, updateHash = false) {
+      selectedCategory = cat;
+      renderCategories();
+      renderCatalog();
+      if (updateHash) {
+        const slug = getCategorySlug(cat);
+        if (slug === "all") {
+          history.replaceState(null, "", "#store");
+        } else {
+          history.replaceState(null, "", `#category=${encodeURIComponent(slug)}`);
+        }
+      }
+    }
+
+    function renderCatalog() {
+      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+      const grid = document.getElementById("productsGrid");
+
+      const filtered = state.products.filter(p => {
+        const matchCat = selectedCategory === "সব" || p.category === selectedCategory;
+        const matchQuery = !q || p.name.toLowerCase().includes(q) || (p.desc || "").toLowerCase().includes(q) || (p.customLink || "").toLowerCase().includes(q);
+        return matchCat && matchQuery;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="info-card" style="grid-column:1/-1; text-align:center;">কোনো পণ্য পাওয়া যায়নি।</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => {
+        const inStock = Number(p.stock) > 0;
+        const shareUrl = getProductShareUrl(p);
+        return `
+          <div class="product-card" id="product-card-${p.id}" data-custom-link="${(p.customLink || "").toLowerCase()}">
+            <div class="product-img-wrap">
+              <img src="${p.image || DEFAULT_GALLERY[0]}" alt="${p.name}" />
+            </div>
+            <div class="product-body">
+              <div class="product-cat">${p.category} ${p.isNew ? "• NEW" : ""}</div>
+              <div class="product-title">${p.name}</div>
+              <div class="product-desc">${p.desc || ""}</div>
+              <div class="product-meta">
+                <div class="price">${formatBDT(p.price)}</div>
+                <div class="stock ${inStock ? "" : "out"}">${inStock ? `স্টক: ${p.stock}টি` : "স্টক শেষ"}</div>
+              </div>
+              <div class="card-actions">
+                <button class="btn btn-primary btn-sm" style="flex:1;" ${inStock ? "" : "disabled"} onclick="addToCart(${p.id})">
+                  ${inStock ? "কার্টে যোগ করুন" : "স্টক নেই"}
+                </button>
+                <button class="btn btn-outline btn-sm" onclick="openShareModal('product', '${p.name.replace(/'/g, "\'")} - কাস্টম লিংক', '${shareUrl.replace(/'/g, "\'")}')">শেয়ার লিংক</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function addToCart(prodId) {
+      const prod = state.products.find(p => p.id === prodId);
+      if (!prod || prod.stock <= 0) return;
+
+      const existing = state.cart.find(item => item.id === prodId);
+      if (existing) {
+        if (existing.qty >= prod.stock) {
+          showToast("স্টকের চেয়ে বেশি যুক্ত করা যাবে না");
+          return;
+        }
+        existing.qty += 1;
+      } else {
+        state.cart.push({ id: prod.id, name: prod.name, price: prod.price, image: prod.image, qty: 1 });
+      }
+      saveState();
+      updateCartBadge();
+      showToast(`${prod.name} কার্টে যোগ হয়েছে`);
+    }
+
+    function updateCartBadge() {
+      const totalQty = state.cart.reduce((sum, i) => sum + i.qty, 0);
+      document.getElementById("cartCount").textContent = totalQty;
+    }
+
+    function openCart() {
+      document.getElementById("cartDiscountInput").value = state.settings.defaultDiscount || 0;
+      renderCart();
+      document.getElementById("cartBackdrop").classList.add("open");
+    }
+
+    function closeCart() {
+      document.getElementById("cartBackdrop").classList.remove("open");
+    }
+
+    function closeCartOnBackdrop(e) {
+      if (e.target.id === "cartBackdrop") closeCart();
+    }
+
+    function changeCartQty(id, delta) {
+      const item = state.cart.find(i => i.id === id);
+      const prod = state.products.find(p => p.id === id);
+      if (!item) return;
+      const nextQty = item.qty + delta;
+      if (nextQty <= 0) {
+        state.cart = state.cart.filter(i => i.id !== id);
+      } else if (prod && nextQty > prod.stock) {
+        showToast("স্টক সীমা অতিক্রম করেছে");
+        return;
+      } else {
+        item.qty = nextQty;
+      }
+      saveState();
+      updateCartBadge();
+      renderCart();
+    }
+
+    function getCartTotals() {
+      const subtotal = state.cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      const rawDiscount = Number(document.getElementById("cartDiscountInput")?.value ?? state.settings.defaultDiscount ?? 0);
+      const discount = Math.max(0, Math.min(subtotal, isNaN(rawDiscount) ? 0 : rawDiscount));
+      const delivery = state.cart.length > 0 ? Number(state.settings.deliveryFee ?? 100) : 0;
+      const total = Math.max(0, subtotal - discount + delivery);
+      return { subtotal, discount, delivery, total };
+    }
+
+    function renderCart() {
+      const container = document.getElementById("cartItemsContainer");
+      if (!state.cart.length) {
+        container.innerHTML = `<p style="color:var(--muted); text-align:center; padding:20px 0;">আপনার কার্ট খালি রয়েছে।</p>`;
+      } else {
+        container.innerHTML = state.cart.map(item => `
+          <div class="cart-item">
+            <img src="${item.image || DEFAULT_GALLERY[0]}" alt="${item.name}" />
+            <div style="flex:1;">
+              <div style="font-weight:700; font-size:14px;">${item.name}</div>
+              <div style="font-size:13px; color:var(--primary); font-weight:600;">${formatBDT(item.price)}</div>
+            </div>
+            <div class="qty-box">
+              <button class="btn btn-outline btn-sm" onclick="changeCartQty(${item.id}, -1)">-</button>
+              <span>${item.qty}</span>
+              <button class="btn btn-outline btn-sm" onclick="changeCartQty(${item.id}, 1)">+</button>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      const { subtotal, discount, delivery, total } = getCartTotals();
+      document.getElementById("cartSubtotal").textContent = formatBDT(subtotal);
+      document.getElementById("cartDiscountShow").textContent = "-" + formatBDT(discount);
+      document.getElementById("cartDeliveryShow").textContent = formatBDT(delivery);
+      document.getElementById("cartGrandTotal").textContent = formatBDT(total);
+    }
+
+    function placeOrder(e) {
+      e.preventDefault();
+      if (!state.cart.length) {
+        showToast("আগে কার্টে পণ্য যোগ করুন");
+        return;
+      }
+
+      const { subtotal, discount, delivery, total } = getCartTotals();
+      const order = {
+        id: "AM-" + (1000 + state.orders.length + 1),
+        date: new Date().toLocaleString("bn-BD"),
+        customerName: document.getElementById("custName").value.trim(),
+        phone: document.getElementById("custPhone").value.trim(),
+        address: document.getElementById("custAddress").value.trim(),
+        paymentMethod: document.getElementById("paymentMethod").value,
+        paymentNote: document.getElementById("paymentNote").value.trim(),
+        items: structuredClone(state.cart),
+        subtotal,
+        discount,
+        delivery,
+        total,
+        status: "পেন্ডিং"
+      };
+
+      order.items.forEach(item => {
+        const prod = state.products.find(p => p.id === item.id);
+        if (prod) prod.stock = Math.max(0, Number(prod.stock) - item.qty);
+      });
+
+      state.orders.unshift(order);
+      state.cart = [];
+      saveState();
+      updateCartBadge();
+      renderNewProductList();
+      renderCatalog();
+      renderAdminOrders();
+      closeCart();
+      document.getElementById("checkoutForm").reset();
+      showReceipt(order);
+      showToast("অর্ডার সফলভাবে সম্পন্ন হয়েছে!");
+    }
+
+    function sendCartToWhatsApp() {
+      if (!state.cart.length) {
+        showToast("কার্টে কোনো পণ্য নেই");
+        return;
+      }
+      const { discount, delivery, total } = getCartTotals();
+      const name = document.getElementById("custName").value.trim() || "ক্রেতা";
+      const phone = document.getElementById("custPhone").value.trim() || "উল্লেখ নেই";
+      const addr = document.getElementById("custAddress").value.trim() || "সারা বাংলাদেশ হোম ডেলিভারি";
+      const itemsText = state.cart.map(i => `- ${i.name} x ${i.qty} = ${formatBDT(i.price * i.qty)}`).join("%0A");
+      const msg = `*আল্পনা মোটরস - নতুন অর্ডার*%0Aনাম: ${encodeURIComponent(name)}%0Aফোন: ${encodeURIComponent(phone)}%0Aঠিকানা: ${encodeURIComponent(addr)}%0A%0Aপণ্য:%0A${itemsText}%0A%0Aডিসকাউন্ট: ${formatBDT(discount)}%0Aডেলিভারি: ${formatBDT(delivery)}%0Aমোট: ${formatBDT(total)}`;
+      const waNumber = (state.settings.whatsapp || "8801711767638").replace(/[^0-9]/g, "");
+      window.open(`https://wa.me/${waNumber}?text=${msg}`, "_blank");
+    }
+
+    function showReceipt(order) {
+      const rows = order.items.map(i => `
+        <tr>
+          <td>${i.name}</td>
+          <td>${i.qty}</td>
+          <td>${formatBDT(i.price * i.qty)}</td>
+        </tr>
+      `).join("");
+
+      document.getElementById("receiptContent").innerHTML = `
+        <div style="margin-bottom:12px;">
+          <h4 style="color:var(--primary); font-size:18px;">${state.settings.brandName}</h4>
+          <div style="font-size:12px; color:var(--muted);">${state.settings.deliveryNotice}</div>
+          <div style="font-size:13px; margin-top:6px;"><strong>অর্ডার আইডি:</strong> ${order.id} | <strong>তারিখ:</strong> ${order.date}</div>
+          <div style="font-size:13px;"><strong>ক্রেতা:</strong> ${order.customerName} (${order.phone})</div>
+          <div style="font-size:13px;"><strong>ঠিকানা:</strong> ${order.address}</div>
+          <div style="font-size:13px;"><strong>পেমেন্ট:</strong> ${order.paymentMethod} ${order.paymentNote ? `(${order.paymentNote})` : ""}</div>
+        </div>
+        <table>
+          <thead><tr><th>পণ্য</th><th>পরিমাণ</th><th>মূল্য</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+        <div style="margin-top:12px;">
+          <div class="summary-row"><span>সাব-টোটাল</span><span>${formatBDT(order.subtotal)}</span></div>
+          <div class="summary-row"><span>ডিসকাউন্ট</span><span>-${formatBDT(order.discount)}</span></div>
+          <div class="summary-row"><span>ডেলিভারি</span><span>${formatBDT(order.delivery)}</span></div>
+          <div class="summary-row summary-total"><span>সর্বমোট</span><span>${formatBDT(order.total)}</span></div>
+        </div>
+      `;
+      openModal("receiptModal");
+    }
+
+    function lookupReceipt() {
+      const idVal = (document.getElementById("lookupOrderId").value || "").trim().toUpperCase();
+      const found = state.orders.find(o => o.id.toUpperCase() === idVal);
+      if (!found) {
+        showToast("এই অর্ডার আইডির রিসিট পাওয়া যায়নি");
+        return;
+      }
+      closeModal("receiptLookupModal");
+      showReceipt(found);
+    }
+
+    function submitCustomerMessage(e) {
+      e.preventDefault();
+      state.messages.unshift({
+        id: Date.now(),
+        time: new Date().toLocaleString("bn-BD"),
+        name: document.getElementById("msgSenderName").value.trim(),
+        contact: document.getElementById("msgSenderContact").value.trim(),
+        text: document.getElementById("msgText").value.trim()
+      });
+      saveState();
+      renderAdminMessages();
+      e.target.reset();
+      closeModal("messageModal");
+      showToast("আপনার মেসেজ পাঠানো হয়েছে");
+    }
+
+    function isAdminUrlRoute() {
+      const h = (window.location.hash || "").toLowerCase();
+      const params = new URLSearchParams(window.location.search);
+      const qAdmin = (params.get("admin") || params.get("panel") || "").toLowerCase();
+      return h === "#admin" || h === "#admin-login" || h === "#admin/login" || qAdmin === "1" || qAdmin === "true" || qAdmin === "login";
+    }
+
+    function refreshUrlAdminPanelDisplay() {
+      const displayEl = document.getElementById("currentAdminUrlDisplay");
+      const targetInput = document.getElementById("urlAdminTargetInput");
+      const currentHref = window.location.href;
+      if (displayEl) displayEl.textContent = currentHref;
+      if (targetInput && !targetInput.dataset.userEdited) {
+        targetInput.value = window.location.hash || "#admin";
+      }
+    }
+
+    function setAdminUrlHash(hashVal) {
+      const cleanHash = hashVal.startsWith("#") ? hashVal : "#" + hashVal;
+      history.replaceState(null, "", cleanHash);
+      const targetInput = document.getElementById("urlAdminTargetInput");
+      if (targetInput) {
+        targetInput.value = cleanHash;
+        targetInput.dataset.userEdited = "true";
+      }
+      refreshUrlAdminPanelDisplay();
+      showToast(`URL আপডেট হয়েছে: ${cleanHash}`);
+    }
+
+    function syncUrlFromPanelInput() {
+      const targetInput = document.getElementById("urlAdminTargetInput");
+      if (!targetInput) return;
+      targetInput.dataset.userEdited = "true";
+      const raw = targetInput.value.trim();
+      if (!raw) return;
+      if (raw.startsWith("#")) {
+        history.replaceState(null, "", raw);
+      } else if (/^https?:\/\//i.test(raw)) {
+        try {
+          const u = new URL(raw);
+          if (u.origin === window.location.origin) {
+            history.replaceState(null, "", u.pathname + u.search + (u.hash || "#admin"));
+          }
+        } catch (err) {}
+      }
+      const displayEl = document.getElementById("currentAdminUrlDisplay");
+      if (displayEl) displayEl.textContent = window.location.href;
+    }
+
+    function copyCurrentAdminUrl() {
+      const targetInput = document.getElementById("urlAdminTargetInput");
+      const urlToCopy = (targetInput && targetInput.value.trim().startsWith("http"))
+        ? targetInput.value.trim()
+        : (window.location.href.includes("#") ? window.location.href : `${window.location.origin}${window.location.pathname}#admin`);
+      copyTextDirect(urlToCopy);
+    }
+
+    function openUrlAdminLoginPanel(e) {
+      if (e) e.preventDefault();
+      if (isAdminAuthenticated) {
+        openAdminPanel();
+        return;
+      }
+      if (!window.location.hash || window.location.hash === "#store") {
+        history.replaceState(null, "", "#admin");
+      }
+      const panel = document.getElementById("urlAdminLoginPanel");
+      if (panel) {
+        refreshUrlAdminPanelDisplay();
+        panel.classList.add("active");
+        panel.scrollIntoView({ behavior: "smooth", block: "center" });
+        setTimeout(() => document.getElementById("urlAdminPinInput")?.focus(), 120);
+      } else {
+        openAdminLoginModal(e);
+      }
+    }
+
+    function closeUrlAdminLoginPanel() {
+      const pinEl = document.getElementById("urlAdminPinInput");
+      const btnEl = document.getElementById("toggleUrlAdminPinBtn");
+      if (pinEl) {
+        pinEl.value = "";
+        pinEl.type = "password";
+      }
+      if (btnEl) btnEl.textContent = "দেখান";
+      document.getElementById("urlAdminLoginPanel")?.classList.remove("active");
+      if (isAdminUrlRoute()) {
+        history.replaceState(null, "", "#store");
+      }
+    }
+
+    function verifyUrlAdminLogin(e) {
+      e.preventDefault();
+      const pinEl = document.getElementById("urlAdminPinInput");
+      const rawPin = pinEl ? pinEl.value.trim() : "";
+      if (rawPin === (state.settings.adminPin || "1234")) {
+        isAdminAuthenticated = true;
+        closeUrlAdminLoginPanel();
+        document.getElementById("adminLoginPanel")?.classList.remove("active");
+      document.getElementById("urlAdminLoginPanel")?.classList.remove("active");
+        closeModal("adminLoginModal");
+        window.location.hash = "#admin";
+        openAdminPanel();
+        showToast("URL অ্যাডমিন লগইন সফল! অ্যাডমিন প্যানেল খোলা হয়েছে");
+      } else {
+        showToast("ভুল অ্যাডমিন পিন!");
+      }
+    }
+
+    /* Admin Link & Visitor Link Separation */
+    function openAdminLoginModal(e) {
+      if (e) e.preventDefault();
+      if (isAdminAuthenticated) {
+        openAdminPanel();
+        return;
+      }
+      const panel = document.getElementById("adminLoginPanel");
+      if (panel) {
+        panel.classList.add("active");
+        panel.scrollIntoView({ behavior: "smooth", block: "center" });
+        setTimeout(() => document.getElementById("adminPanelPinInput")?.focus(), 120);
+      } else {
+        openModal("adminLoginModal");
+      }
+    }
+
+    function toggleAdminPinVisibility(inputId, btnId) {
+      const input = document.getElementById(inputId);
+      const btn = document.getElementById(btnId);
+      if (!input) return;
+      const isHidden = input.type === "password";
+      input.type = isHidden ? "text" : "password";
+      if (btn) btn.textContent = isHidden ? "লুকান" : "দেখান";
+    }
+
+    function resetAdminPinInputs() {
+      const panelInput = document.getElementById("adminPanelPinInput");
+      const panelBtn = document.getElementById("toggleAdminPinBtn");
+      if (panelInput) {
+        panelInput.value = "";
+        panelInput.type = "password";
+      }
+      if (panelBtn) panelBtn.textContent = "দেখান";
+
+      const modalInput = document.getElementById("adminPinInput");
+      if (modalInput) {
+        modalInput.value = "";
+        modalInput.type = "password";
+      }
+    }
+
+    function closeAdminLoginPanel() {
+      resetAdminPinInputs();
+      document.getElementById("adminLoginPanel")?.classList.remove("active");
+      closeModal("adminLoginModal");
+      switchToVisitorMode();
+    }
+
+    function verifyAdminLogin(e) {
+      e.preventDefault();
+      const panelInput = document.getElementById("adminPanelPinInput");
+      const modalInput = document.getElementById("adminPinInput");
+      const rawPin = (panelInput && panelInput.value.trim()) ? panelInput.value.trim() : (modalInput ? modalInput.value.trim() : "");
+      if (rawPin === (state.settings.adminPin || "1234")) {
+        isAdminAuthenticated = true;
+        resetAdminPinInputs();
+        document.getElementById("adminLoginPanel")?.classList.remove("active");
+        closeModal("adminLoginModal");
+        window.location.hash = "#admin";
+        openAdminPanel();
+        showToast("অ্যাডমিন প্যানেলে স্বাগতম");
+      } else {
+        showToast("ভুল অ্যাডমিন পিন!");
+      }
+    }
+
+    function openAdminPanel() {
+      if (!isAdminAuthenticated) {
+        openAdminLoginModal();
+        return;
+      }
+      applyBranding();
+      syncAdminInputs();
+      renderGalleryPicker();
+      renderAdminCategoryManager();
+      renderAdminProducts();
+      renderAdminOrders();
+      renderAdminMessages();
+      document.getElementById("adminSection").classList.add("active");
+      document.getElementById("adminSection").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function switchToVisitorMode(e) {
+      if (e) e.preventDefault();
+      document.getElementById("adminSection").classList.remove("active");
+      document.getElementById("adminLoginPanel")?.classList.remove("active");
+      if (window.location.hash === "#admin") {
+        window.location.hash = "#store";
+      }
+      document.getElementById("store").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function logoutAdmin() {
+      isAdminAuthenticated = false;
+      document.getElementById("adminSection").classList.remove("active");
+      window.location.hash = "#store";
+      applyBranding();
+      showToast("অ্যাডমিন সেশন লগআউট হয়েছে");
+    }
+
+    function switchAdminTab(tabId, btnEl) {
+      document.querySelectorAll(".admin-tab-panel").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".admin-tabs .pill").forEach(b => b.classList.remove("active"));
+      document.getElementById(tabId).classList.add("active");
+      if (btnEl) btnEl.classList.add("active");
+    }
+
+    function syncAdminInputs() {
+      const s = state.settings;
+      document.getElementById("adminDirectDiscount").value = s.defaultDiscount || 0;
+      document.getElementById("adminDeliveryFee").value = s.deliveryFee ?? 100;
+      document.getElementById("setBrandName").value = "আল্পনা মোটরস";
+      document.getElementById("setDeliveryNotice").value = "শুধুমাত্র সারা বাংলাদেশে হোম ডেলিভারি সার্ভিস দেওয়া হয়";
+      document.getElementById("setAddress").value = s.address || "";
+      document.getElementById("setWhatsapp").value = s.whatsapp || "";
+      document.getElementById("setEmail").value = s.email || "";
+      document.getElementById("setAdminPin").value = s.adminPin || "1234";
+      document.getElementById("logoSizeSlider").value = s.logoSize || 52;
+      document.getElementById("logoSizeVal").textContent = s.logoSize || 52;
+    }
+
+    function updateDiscountFromAdmin() {
+      state.settings.defaultDiscount = Math.max(0, Number(document.getElementById("adminDirectDiscount").value || 0));
+      saveState();
+      showToast("ডিসকাউন্ট আপডেট হয়েছে");
+    }
+
+    function updateDeliveryFeeFromAdmin() {
+      state.settings.deliveryFee = Math.max(0, Number(document.getElementById("adminDeliveryFee").value || 0));
+      saveState();
+      showToast("ডেলিভারি চার্জ আপডেট হয়েছে");
+    }
+
+    function addCategory() {
+      const input = document.getElementById("newCategoryInput");
+      const slugInput = document.getElementById("newCategorySlugInput");
+      const val = input.value.trim();
+      if (!val) return;
+      if (!state.categories.includes(val)) {
+        state.categories.push(val);
+      }
+      state.categorySlugs[val] = slugifyLink(slugInput.value.trim() || val, "cat");
+      saveState();
+      renderCategories();
+      input.value = "";
+      slugInput.value = "";
+      showToast("ক্যাটাগরি ও কাস্টম শেয়ার লিংক যোগ হয়েছে");
+    }
+
+    function renderGalleryPicker() {
+      const wrap = document.getElementById("productGalleryPicker");
+      const currentImg = document.getElementById("prodImageUrl").value;
+      wrap.innerHTML = state.gallery.map(url => `
+        <div class="gallery-thumb ${currentImg === url ? "selected" : ""}" onclick="pickGalleryImage('${url.replace(/'/g, "\'")}')">
+          <img src="${url}" alt="গ্যালারি ছবি" />
+        </div>
+      `).join("");
+    }
+
+    function pickGalleryImage(url) {
+      document.getElementById("prodImageUrl").value = url;
+      renderGalleryPicker();
+    }
+
+    function handleProductImageUpload(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        document.getElementById("prodImageUrl").value = reader.result;
+        if (!state.gallery.includes(reader.result)) {
+          state.gallery.unshift(reader.result);
+        }
+        saveState();
+        renderGalleryPicker();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveProduct(e) {
+      e.preventDefault();
+      const idVal = document.getElementById("prodId").value;
+      const name = document.getElementById("prodName").value.trim();
+      const category = document.getElementById("prodCat").value.trim();
+      const price = Number(document.getElementById("prodPrice").value);
+      const stock = Number(document.getElementById("prodStock").value);
+      const customLink = document.getElementById("prodCustomLink").value.trim();
+      const isNew = document.getElementById("prodIsNew").checked;
+      const desc = document.getElementById("prodDesc").value.trim();
+      const image = document.getElementById("prodImageUrl").value.trim() || state.gallery[0] || DEFAULT_GALLERY[0];
+
+      if (!state.categories.includes(category)) {
+        state.categories.push(category);
+        if (!state.categorySlugs[category]) {
+          state.categorySlugs[category] = slugifyLink(category, "cat");
+        }
+      }
+
+      if (idVal) {
+        const idx = state.products.findIndex(p => String(p.id) === String(idVal));
+        if (idx > -1) {
+          state.products[idx] = { ...state.products[idx], name, category, price, stock, customLink, isNew, desc, image };
+        }
+      } else {
+        const nextId = state.products.length ? Math.max(...state.products.map(p => p.id)) + 1 : 1;
+        state.products.unshift({ id: nextId, name, category, price, stock, customLink, isNew, desc, image });
+      }
+
+      saveState();
+      resetProductForm();
+      renderCategories();
+      renderNewProductList();
+      renderCatalog();
+      renderAdminProducts();
+      showToast("পণ্য ও কাস্টম লিংক সংরক্ষণ করা হয়েছে");
+    }
+
+    function editProduct(id) {
+      const p = state.products.find(item => item.id === id);
+      if (!p) return;
+      document.getElementById("prodId").value = p.id;
+      document.getElementById("prodName").value = p.name;
+      document.getElementById("prodCat").value = p.category;
+      document.getElementById("prodPrice").value = p.price;
+      document.getElementById("prodStock").value = p.stock;
+      document.getElementById("prodCustomLink").value = p.customLink || "";
+      document.getElementById("prodIsNew").checked = Boolean(p.isNew);
+      document.getElementById("prodDesc").value = p.desc || "";
+      document.getElementById("prodImageUrl").value = p.image || "";
+      renderGalleryPicker();
+      window.scrollTo({ top: document.getElementById("adminSection").offsetTop - 20, behavior: "smooth" });
+    }
+
+    function deleteProduct(id) {
+      state.products = state.products.filter(p => p.id !== id);
+      saveState();
+      renderNewProductList();
+      renderCatalog();
+      renderAdminProducts();
+      showToast("পণ্য মুছে ফেলা হয়েছে");
+    }
+
+    function resetProductForm() {
+      document.getElementById("productForm").reset();
+      document.getElementById("prodId").value = "";
+      document.getElementById("prodImageUrl").value = "";
+      document.getElementById("prodIsNew").checked = true;
+      renderGalleryPicker();
+    }
+
+    function renderAdminProducts() {
+      const tbody = document.getElementById("adminProductsTable");
+      tbody.innerHTML = state.products.map(p => `
+        <tr>
+          <td><img src="${p.image || DEFAULT_GALLERY[0]}" style="width:44px; height:44px; object-fit:cover; border-radius:6px;" /></td>
+          <td><strong>${p.name}</strong> ${p.isNew ? '<span style="color:var(--accent); font-weight:700;">(NEW)</span>' : ""}</td>
+          <td>${p.category}</td>
+          <td>${formatBDT(p.price)}</td>
+          <td>${p.stock}</td>
+          <td><code>${p.customLink || `item-${p.id}`}</code></td>
+          <td>
+            <button class="btn btn-outline btn-sm" onclick="editProduct(${p.id})">এডিট</button>
+            <button class="btn btn-danger btn-sm" onclick="deleteProduct(${p.id})">ডিলিট</button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function renderAdminOrders() {
+      document.getElementById("adminOrderCount").textContent = state.orders.length;
+      const tbody = document.getElementById("adminOrdersTable");
+      tbody.innerHTML = state.orders.map((o, idx) => `
+        <tr>
+          <td><strong>${o.id}</strong></td>
+          <td>${o.customerName}<br><span style="color:var(--muted);">${o.phone}</span></td>
+          <td>${o.address}</td>
+          <td>${o.paymentMethod}</td>
+          <td><strong>${formatBDT(o.total)}</strong></td>
+          <td>
+            <select class="select-input" style="width:auto; padding:4px 8px;" onchange="updateOrderStatus(${idx}, this.value)">
+              <option ${o.status === "পেন্ডিং" ? "selected" : ""}>পেন্ডিং</option>
+              <option ${o.status === "কনফার্মড" ? "selected" : ""}>কনফার্মড</option>
+              <option ${o.status === "ডেলিভার্ড" ? "selected" : ""}>ডেলিভার্ড</option>
+              <option ${o.status === "বাতিল" ? "selected" : ""}>বাতিল</option>
+            </select>
+          </td>
+          <td><button class="btn btn-outline btn-sm" onclick='showReceipt(${JSON.stringify(o)})'>রিসিট</button></td>
+        </tr>
+      `).join("") || `<tr><td colspan="7" style="text-align:center;">কোনো অর্ডার নেই</td></tr>`;
+    }
+
+    function updateOrderStatus(idx, status) {
+      if (state.orders[idx]) {
+        state.orders[idx].status = status;
+        saveState();
+        showToast("অর্ডার স্ট্যাটাস আপডেট হয়েছে");
+      }
+    }
+
+    function renderAdminMessages() {
+      document.getElementById("adminMsgCount").textContent = state.messages.length;
+      const wrap = document.getElementById("adminMessagesList");
+      if (!state.messages.length) {
+        wrap.innerHTML = `<p style="color:var(--muted);">কোনো মেসেজ আসেনি।</p>`;
+        return;
+      }
+      wrap.innerHTML = state.messages.map(m => `
+        <div class="info-card" style="margin-bottom:10px;">
+          <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+            <strong>${m.name} (${m.contact})</strong>
+            <span style="font-size:12px; color:var(--muted);">${m.time}</span>
+          </div>
+          <p style="font-size:14px;">${m.text}</p>
+        </div>
+      `).join("");
+    }
+
+    function handleLogoUpload(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        state.settings.logo = reader.result;
+        saveState();
+        applyBranding();
+        showToast("লোগো আপলোড হয়েছে");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function updateLogoSize(val) {
+      const num = Number(val) || 52;
+      state.settings.logoSize = num;
+      document.getElementById("logoSizeVal").textContent = num;
+      saveState();
+      applyBranding();
+    }
+
+    function addGalleryImage(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        state.gallery.unshift(reader.result);
+        saveState();
+        renderGalleryPicker();
+        showToast("গ্যালারিতে ছবি যোগ হয়েছে");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveStoreSettings() {
+      state.settings.brandName = "আল্পনা মোটরস";
+      state.settings.deliveryNotice = "শুধুমাত্র সারা বাংলাদেশে হোম ডেলিভারি সার্ভিস দেওয়া হয়";
+      state.settings.address = document.getElementById("setAddress").value.trim() || "যশোর সদর, যশোর, বাংলাদেশ";
+      state.settings.whatsapp = document.getElementById("setWhatsapp").value.trim() || "+8801711767638";
+      state.settings.email = document.getElementById("setEmail").value.trim() || "support@alopnamotors.com";
+      state.settings.adminPin = document.getElementById("setAdminPin").value.trim() || "1234";
+      saveState();
+      applyBranding();
+      showToast("সেটিংস সেভ করা হয়েছে");
+    }
+
+    function handleHashRoute() {
+      const h = window.location.hash || "";
+      if (isAdminUrlRoute()) {
+        openUrlAdminLoginPanel();
+      } else if (h === "#store") {
+        switchToVisitorMode();
+      } else if (h === "#new-products") {
+        document.getElementById("newProductListSection")?.scrollIntoView({ behavior: "smooth" });
+      } else if (h.startsWith("#category=")) {
+        const targetCatSlug = decodeURIComponent(h.replace("#category=", "")).toLowerCase();
+        const cats = state.categories.includes("সব") ? state.categories : ["সব", ...state.categories];
+        const matchedCat = cats.find(c =>
+          getCategorySlug(c).toLowerCase() === targetCatSlug ||
+          c.toLowerCase() === targetCatSlug
+        );
+        if (matchedCat) {
+          selectCategory(matchedCat, false);
+          document.getElementById("catalogSection")?.scrollIntoView({ behavior: "smooth" });
+        }
+      } else if (h.startsWith("#product=")) {
+        const targetSlug = decodeURIComponent(h.replace("#product=", "")).toLowerCase();
+        const found = state.products.find(p =>
+          slugifyLink(p.customLink, p.id).toLowerCase() === targetSlug ||
+          (p.customLink || "").toLowerCase() === targetSlug ||
+          String(p.id) === targetSlug
+        );
+        if (found) focusProductById(found.id);
+      }
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add("open");
+    }
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+    function closeModalOnBackdrop(e, id) {
+      if (e.target.id === id) closeModal(id);
+    }
+
+    window.addEventListener("hashchange", handleHashRoute);
+
+    // Init
+    applyBranding();
+    renderCategories();
+    renderNewProductList();
+    renderCatalog();
+    updateCartBadge();
+    handleHashRoute();
+  </script>
+</body>
+</html>
